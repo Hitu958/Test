@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArcadeX Dashboard</title>
+    <meta name="description" content="ArcadeX control center." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="dashboard-home" data-requires-auth="true">
+    <div class="background-glow" aria-hidden="true"></div>
+
+    <button id="sidebarTrigger" class="sidebar-trigger" type="button" aria-expanded="false" aria-controls="profileSidebar">
+      <span id="sidebarTriggerName">Guest</span>
+      <small id="sidebarTriggerId">ID: -</small>
+    </button>
+
+    <aside id="profileSidebar" class="sidebar-panel sidebar-drawer" aria-hidden="true">
+      <div class="profile-chip">
+        <p class="profile-kicker">Logged in</p>
+        <h3 id="sidebarUserName">Guest</h3>
+        <p id="sidebarUserId" class="small-note">ID: -</p>
+      </div>
+      <nav class="sidebar-links">
+        <a href="builders.html">Builders Hub</a>
+        <a href="welcome.html">Welcome</a>
+        <a href="music.html">Music</a>
+        <a href="moderation.html">Moderation</a>
+        <a href="giveaways.html">Giveaways</a>
+        <a href="premium.html">Premium</a>
+        <a href="settings.html">Settings</a>
+      </nav>
+    </aside>
+
+    <header class="topbar">
+      <div class="brand"><span class="logo">A</span><span class="name">ArcadeX Dashboard</span></div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="builders.html">Builders</a>
+        <a href="features.html">Features</a>
+        <a href="docs.html">Docs</a>
+      </nav>
+    </header>
+
+    <main class="premium-layout dashboard-main">
+      <section class="premium-card">
+        <h1>Control Center</h1>
+        <p class="subtitle">Minimal, sleek, and premium. Open your side panel from the top-left username to navigate instantly.</p>
+        <div class="cta-row">
+          <button id="discordLogin" class="btn btn-primary" type="button">Login with Discord</button>
+          <button id="logoutBtn" class="btn btn-ghost" type="button">Logout</button>
+          <a class="btn btn-secondary" href="builders.html">Open Builders</a>
+        </div>
+        <p id="authStatus" class="small-note">Checking login status...</p>
+      </section>
+
+      <section class="premium-card">
+        <h2>Quick Stats</h2>
+        <div class="stats-grid stats-mini">
+          <article><h2 id="statCommands">0</h2><p>Commands today</p></article>
+          <article><h2 id="statMusic">0</h2><p>Music plays</p></article>
+          <article><h2 id="statWelcomes">0</h2><p>Welcomes sent</p></article>
+          <article><h2 id="statGrowth">0%</h2><p>Server growth</p></article>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <footer><p>© <span id="year"></span> ArcadeX Dashboard.</p></footer>
+    <script src="script.js"></script>
+  </body>
+</html>

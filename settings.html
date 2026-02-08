@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ArcadeX • Settings</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body data-page="settings">
+  <div class="background-glow"></div>
+  <header class="topbar"><div class="brand"><span class="logo">A</span><span class="name">Server Settings</span></div><nav class="nav-links"><a href="dashboard.html">Dashboard</a></nav></header>
+  <main class="premium-layout"><section class="premium-card">
+    <h1>Server Settings</h1>
+    <div class="embed-controls-grid">
+      <label>Server<select id="serverSelect"></select></label>
+      <label>Prefix<input id="serverPrefix" type="text" maxlength="5"/></label>
+      <label>DJ role<input id="djRole" type="text"/></label>
+      <label>Logs channel<input id="logsChannel" type="text"/></label>
+    </div>
+    <div class="switch-grid"><label><input id="toggleMusic" type="checkbox"/> music</label><label><input id="toggleWelcome" type="checkbox"/> welcome</label><label><input id="toggleGames" type="checkbox"/> games</label><label><input id="toggleEmoji" type="checkbox"/> emoji</label></div>
+
+    <h3>Branding (Premium)</h3>
+    <div class="module-card">
+      <label><input id="showArcadeXBranding" type="checkbox"/> Show ArcadeX branding</label>
+      <div class="embed-controls-grid">
+        <label>Custom footer (Ultra)<input id="customFooter" type="text" maxlength="60" placeholder="Official Events" /></label>
+        <label>Footer icon URL (Ultra)<input id="footerIcon" type="url" placeholder="https://..." /></label>
+      </div>
+      <p id="brandingSettingsNote" class="small-note">Upgrade to Pro/Ultra to control white-label settings.</p>
+    </div>
+
+    <button id="saveServerSettings" class="btn btn-primary" type="button">Save</button>
+  </section></main>
+  <div id="toast" class="toast"></div>
+  <footer><p>© <span id="year"></span> ArcadeX.</p></footer><script src="control.js"></script>
+</body>
+</html>
