@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ArcadeX Docs / FAQ</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow"></div>
+    <header class="topbar">
+      <div class="brand"><span class="logo">A</span><span class="name">ArcadeX Docs</span></div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="embed-builder.html">Embed Builder</a><a href="dashboard.html">Dashboard</a>
+      </nav>
+    </header>
+    <main>
+      <section class="premium-card">
+        <h1>API & FAQ</h1>
+        <p class="subtitle">Backend-driven bot control. Frontend never touches bot token.</p>
+        <pre class="api-response">GET  /api/security/csrf
+GET  /api/auth/me
+POST /api/welcome/save/:serverId
+POST /api/welcome/test/:serverId
+GET  /api/music/state/:serverId
+POST /api/music/control/:serverId
+POST /api/moderation/action
+GET  /api/moderation/logs/:serverId
+POST /api/automod/rules/:serverId
+GET  /api/automod/rules/:serverId
+POST /api/giveaways/create
+POST /api/giveaways/end
+GET  /api/giveaways/:serverId
+GET  /api/premium/status
+POST /api/premium/checkout
+POST /api/premium/cancel
+GET  /api/embed/bootstrap
+POST /api/embed/templates
+POST /api/embed/send</pre>
+      </section>
+    </main>
+    <footer><p>© <span id="year"></span> ArcadeX.</p></footer>
+    <script src="script.js"></script>
+  </body>
+</html>

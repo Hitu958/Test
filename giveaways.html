@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ArcadeX • Giveaways</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="giveaways">
+  <div class="background-glow"></div>
+  <header class="topbar">
+    <div class="brand"><span class="logo">A</span><span class="name">Giveaways</span></div>
+    <nav class="nav-links"><a href="dashboard.html">Dashboard</a><a href="premium.html">Premium</a></nav>
+  </header>
+
+  <main class="premium-layout">
+    <section class="premium-card">
+      <h1>Giveaway Setup</h1>
+
+      <h3>1) Server Selector</h3>
+      <div class="embed-controls-grid">
+        <label>Server<select id="serverSelect"></select></label>
+        <label>Channel<select id="giveChannel"></select></label>
+      </div>
+
+      <h3>2) Giveaway Details</h3>
+      <div class="embed-controls-grid">
+        <label>Prize<input id="givePrize" type="text" placeholder="Nitro" /></label>
+        <label>Winners
+          <div class="number-stepper">
+            <button class="step-btn" data-target="giveWinners" data-step="-1" type="button">−</button>
+            <input id="giveWinners" type="number" min="1" value="1" />
+            <button class="step-btn" data-target="giveWinners" data-step="1" type="button">+</button>
+          </div>
+        </label>
+        <label>End mode
+          <select id="giveEndMode">
+            <option value="duration">Duration</option>
+            <option value="exact">Exact date/time</option>
+          </select>
+        </label>
+        <label id="durationWrap">Duration
+          <select id="giveDurationPreset">
+            <option value="60">1h</option>
+            <option value="360">6h</option>
+            <option value="1440">24h</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="exactWrap" class="hidden exact-date-grid">
+        <label>Month<input id="giveEndMonth" type="number" min="1" max="12" placeholder="MM"/></label>
+        <label>Day<input id="giveEndDay" type="number" min="1" max="31" placeholder="DD"/></label>
+        <label>Year<input id="giveEndYear" type="number" min="2025" max="2100" placeholder="YYYY"/></label>
+        <label>Time (24h)<input id="giveEndTime" type="text" placeholder="18:30"/></label>
+      </div>
+
+      <h3>3) Requirements (optional)</h3>
+      <div class="embed-controls-grid">
+        <label>Required role<input id="giveRole" type="text" placeholder="role id" /></label>
+        <label>Min account age (days)
+          <div class="number-stepper">
+            <button class="step-btn" data-target="giveMinAccountAge" data-step="-1" type="button">−</button>
+            <input id="giveMinAccountAge" type="number" min="0" value="0" />
+            <button class="step-btn" data-target="giveMinAccountAge" data-step="1" type="button">+</button>
+          </div>
+        </label>
+        <label>Min server join age (days)
+          <div class="number-stepper">
+            <button class="step-btn" data-target="giveMinJoinAge" data-step="-1" type="button">−</button>
+            <input id="giveMinJoinAge" type="number" min="0" value="0" />
+            <button class="step-btn" data-target="giveMinJoinAge" data-step="1" type="button">+</button>
+          </div>
+        </label>
+      </div>
+
+      <div class="module-card">
+        <p class="small-note"><strong>Branding is controlled globally from Premium/Branding settings</strong>. Free servers always show ArcadeX branding. Premium servers can switch to white-label there.</p>
+      </div>
+
+      <div class="cta-row">
+        <button id="createGiveaway" class="btn btn-primary" type="button">Create giveaway</button>
+      </div>
+
+      <h3>Giveaway Dashboard</h3>
+      <div id="giveawayList" class="stack-cards"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <footer><p>© <span id="year"></span> ArcadeX.</p></footer>
+  <script src="control.js"></script>
+</body>
+</html>

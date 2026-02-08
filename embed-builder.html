@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArcadeX Embed Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand"><span class="logo">A</span><span class="name">ArcadeX Embed Builder</span></div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="docs.html">Docs</a>
+      </nav>
+    </header>
+
+    <main class="embed-layout">
+      <section class="premium-card">
+        <h1>Build Discord Embeds Visually</h1>
+        <p class="subtitle">No JSON needed. Build, preview live, and send to your selected server/channel.</p>
+
+        <div class="embed-controls-grid">
+          <label>Server<select id="embedGuild"></select></label>
+          <label>Channel<select id="embedChannel"></select></label>
+        </div>
+
+        <div class="embed-controls-grid">
+          <label>Title<input id="embedTitle" type="text" placeholder="Patch Notes v2.4" /></label>
+          <label>Title URL<input id="embedUrl" type="url" placeholder="https://example.com/update" /></label>
+          <label>Description<textarea id="embedDescription" rows="4" placeholder="What changed..."></textarea></label>
+          <label>Color<input id="embedColor" type="color" value="#5865F2" /></label>
+          <label>Author name<input id="embedAuthor" type="text" placeholder="ArcadeX Team" /></label>
+          <label>Author icon URL<input id="embedAuthorIcon" type="url" placeholder="https://..." /></label>
+          <label>Thumbnail URL<input id="embedThumbnail" type="url" placeholder="https://..." /></label>
+          <label>Image URL<input id="embedImage" type="url" placeholder="https://..." /></label>
+          <label>Footer text<input id="embedFooter" type="text" placeholder="ArcadeX" /></label>
+          <label>Footer icon URL<input id="embedFooterIcon" type="url" placeholder="https://..." /></label>
+          <label><input id="embedTimestamp" type="checkbox" checked /> Include timestamp</label>
+        </div>
+
+        <div class="premium-card" style="margin-top:1rem;">
+          <h2>Fields</h2>
+          <div id="fieldsContainer"></div>
+          <button id="addField" class="btn btn-secondary" type="button">Add field</button>
+        </div>
+
+        <p class="small-note">Variables: <code>{user}</code> <code>{server}</code> <code>{count}</code> <code>{date}</code></p>
+
+        <div class="cta-row">
+          <button id="saveTemplate" class="btn btn-ghost" type="button">Save Template</button>
+          <button id="sendEmbed" class="btn btn-primary" type="button">Send Embed</button>
+        </div>
+      </section>
+
+      <section class="premium-card">
+        <h2>Live Preview</h2>
+        <div class="discord-preview" id="embedPreview"></div>
+        <h3>History (last 10)</h3>
+        <ul id="embedHistory" class="plain-list"></ul>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <footer><p>© <span id="year"></span> ArcadeX.</p></footer>
+    <script src="embed.js"></script>
+  </body>
+</html>
